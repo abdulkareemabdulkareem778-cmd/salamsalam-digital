@@ -11,8 +11,8 @@
   --font-display: "Manrope", sans-serif;
 }
 * { box-sizing: border-box; }
-html { scroll-behavior: smooth; scroll-padding-top: 100px; }
-body { margin: 0; background: var(--ink); color: var(--cream); font-family: var(--font-body); -webkit-font-smoothing: antialiased; }
+html { scroll-behavior: smooth; scroll-padding-top: 100px; max-width: 100%; overflow-x: clip; }
+body { margin: 0; max-width: 100%; overflow-x: clip; background: var(--ink); color: var(--cream); font-family: var(--font-body); -webkit-font-smoothing: antialiased; }
 a { color: inherit; text-decoration: none; }
 button, input, textarea, select { font: inherit; }
 ::selection { background: var(--gold); color: var(--ink); }
@@ -203,4 +203,118 @@ h2 { margin-bottom: 0; font-size: clamp(39px, 5vw, 59px); line-height: 1.08; let
   .contact-form { padding: 22px 18px; }
   .footer-main { align-items: start; flex-direction: column; justify-content: center; padding-top: 35px; padding-bottom: 30px; }
   .footer-bottom { align-items: start; flex-direction: column; justify-content: center; gap: 10px; padding-top: 17px; padding-bottom: 17px; }
+}
+
+/* Keep artwork and layout inside the viewport at every screen size. */
+img {
+  display: block;
+  max-width: 100%;
+}
+
+.hero,
+.hero-copy,
+.hero-art,
+.art-panel,
+.about-grid > *,
+.contact-grid > * {
+  min-width: 0;
+}
+
+.hero-art {
+  width: 100%;
+  overflow: clip;
+}
+
+.art-panel {
+  width: min(360px, 82%);
+  min-width: 0;
+}
+
+.panel-emblem {
+  display: block;
+  align-self: center;
+  width: 100%;
+  max-width: 100%;
+  height: 205px;
+  object-fit: contain;
+}
+
+@media (max-width: 850px) {
+  .hero-art {
+    max-width: 560px;
+    margin-right: auto;
+    margin-left: auto;
+  }
+
+  .art-panel {
+    width: min(360px, 82%);
+  }
+}
+
+@media (max-width: 520px) {
+  html,
+  body {
+    max-width: 100%;
+    overflow-x: clip;
+  }
+
+  .brand-mark {
+    width: 112px;
+    height: 62px;
+  }
+
+  .brand {
+    gap: 7px;
+    min-width: 0;
+  }
+
+  .brand-name {
+    font-size: 14px;
+  }
+
+  .hero-art {
+    height: 300px;
+    max-width: 100%;
+  }
+
+  .art-panel {
+    width: min(310px, 86%);
+    height: 225px;
+    padding: 14px;
+  }
+
+  .panel-emblem {
+    height: 145px;
+  }
+
+  .art-orbit {
+    width: 280px;
+    height: 280px;
+  }
+
+  .orbit-two {
+    width: 250px;
+    height: 250px;
+  }
+
+  .tag-top {
+    right: 3px;
+  }
+
+  .tag-bottom {
+    left: 3px;
+  }
+
+  .trust-items {
+    flex-wrap: wrap;
+  }
+
+  .contact-form,
+  .contact-copy {
+    min-width: 0;
+  }
+
+  .contact-details a {
+    overflow-wrap: anywhere;
+  }
 }
