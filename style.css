@@ -318,3 +318,122 @@ img {
     overflow-wrap: anywhere;
   }
 }
+
+/* Laptop and desktop refinement: keep the hero balanced and content grouped. */
+@media (min-width: 851px) {
+  .section-shell {
+    width: min(1120px, calc(100% - 72px));
+  }
+
+  .nav-wrap {
+    width: min(1200px, calc(100% - 72px));
+  }
+
+  .hero {
+    width: min(1120px, calc(100% - 72px));
+    margin-inline: auto;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 0.92fr);
+    gap: clamp(24px, 3vw, 42px);
+    align-items: center;
+  }
+
+  .hero-copy,
+  .hero-art {
+    min-width: 0;
+  }
+
+  .hero h1 {
+    font-size: clamp(52px, 5.6vw, 78px);
+  }
+
+  .hero-intro {
+    max-width: 410px;
+  }
+
+  .hero-art {
+    width: 100%;
+    max-width: 500px;
+    justify-self: end;
+    overflow: clip;
+  }
+
+  .art-orbit {
+    max-width: 100%;
+  }
+
+  .tag-top {
+    right: 8px;
+  }
+
+  .tag-bottom {
+    left: 8px;
+  }
+}
+
+@media (min-width: 851px) and (max-width: 1100px) {
+  .nav-links {
+    gap: 20px;
+  }
+
+  .brand-mark {
+    width: 118px;
+    height: 66px;
+  }
+
+  .hero {
+    min-height: 620px;
+    padding-top: 78px;
+    padding-bottom: 78px;
+    gap: 22px;
+  }
+
+  .hero h1 {
+    font-size: clamp(48px, 5.2vw, 62px);
+  }
+
+  .hero-art {
+    height: 390px;
+  }
+
+  .art-panel {
+    width: min(330px, 86%);
+    height: 300px;
+    padding: 18px;
+  }
+
+  .panel-emblem {
+    height: 180px;
+  }
+
+  .floating-tag {
+    padding: 10px 11px;
+    font-size: 7px;
+  }
+
+  .hero-note {
+    margin-top: 42px;
+  }
+}
+
+/* Guard against long content or transformed artwork widening the page. */
+@media (min-width: 851px) {
+  html,
+  body {
+    width: 100%;
+    max-width: 100%;
+    overflow-x: clip;
+  }
+
+  main,
+  .site-header,
+  .site-footer {
+    max-width: 100%;
+  }
+
+  .hero > *,
+  .section-heading > *,
+  .about-grid > *,
+  .contact-grid > * {
+    min-width: 0;
+  }
+}
