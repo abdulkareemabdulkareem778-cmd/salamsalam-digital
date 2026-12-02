@@ -75,3 +75,39 @@ if (contactForm) {
 // Current year in the footer.
 const yearElement = document.getElementById("year");
 if (yearElement) yearElement.textContent = new Date().getFullYear();
+
+
+// Cinematic opening sequence and immersive motion details.
+const motionIntro = document.getElementById("motion-intro");
+if (motionIntro) {
+  document.body.classList.add("intro-active");
+  const finishIntro = () => {
+    motionIntro.classList.add("intro-leaving");
+    document.body.classList.remove("intro-active");
+    window.setTimeout(() => motionIntro.remove(), 1100);
+  };
+  window.addEventListener("load", () => window.setTimeout(finishIntro, 1550), { once: true });
+  window.setTimeout(finishIntro, 4200);
+}
+
+// Give the hero artwork a restrained pointer-responsive depth effect.
+const heroArt = document.querySelector(".hero-art");
+if (heroArt && window.matchMedia("(hover: hover) and (pointer: fine)").matches &&
+    !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+  heroArt.addEventListener("pointermove", (event) => {
+    const bounds = heroArt.getBoundingClientRect();
+    const x = (event.clientX - bounds.left) / bounds.width - 0.5;
+    const y = (event.clientY - bounds.top) / bounds.height - 0.5;
+    heroArt.style.setProperty("--pointer-x", (x * 10).toFixed(2) + "px");
+    heroArt.style.setProperty("--pointer-y", (y * 10).toFixed(2) + "px");
+  });
+  heroArt.addEventListener("pointerleave", () => {
+    heroArt.style.setProperty("--pointer-x", "0px");
+    heroArt.style.setProperty("--pointer-y", "0px");
+  });
+}
+
+// Stagger cards and reveal elements for a more deliberate cinematic rhythm.
+document.querySelectorAll(".service-card, .step").forEach((item, index) => {
+  item.style.setProperty("--motion-delay", (index % 4) * 90 + "ms");
+});
